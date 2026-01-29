@@ -1,0 +1,363 @@
+/* General Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    line-height: 1.6;
+}
+
+/* --- Layout Structure --- */
+#root {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.app-header {
+    height: 90px;
+    background: linear-gradient(135deg, #0f172a, #2b70e2);
+    color: white;
+    padding: 0 30px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.company-logo {
+    height: 56px;
+    width: auto;
+    object-fit: contain;
+}
+
+.company-name {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.header-center {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.header-user {
+    background: rgba(255,255,255,0.15);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+
+.header-logo {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.app-body {
+    display: flex;
+    flex: 1; 
+    overflow: hidden;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, #0b1b33, #18246e);
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+}
+
+.nav-item {
+    padding: 15px 30px;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-item:hover, .nav-item.active {
+    background-color: #3498db;
+    color: white;
+}
+
+.nav-item .icon {
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+
+/* --- Main Content --- */
+.main-content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.view-section {
+    padding-top: 20px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    color: #0f172a;
+}
+
+.dashboard-header h2 {
+    color: #2c3e50;
+}
+
+.control-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 22px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: 10px;
+    transition: background-color 0.2s;
+    background-color: #22c55e; /* Green */
+    color: white;
+}
+
+.control-btn.stop-btn {
+    background-color: #ef4444; /* Red */
+}
+
+/* --- 1. DASHBOARD COUNT CARDS --- */
+.header-count-grid {
+    display: grid;
+    /* Allows for responsive layout of the 5 cards */
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+    gap: 16px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.count-card {
+    background-color: white; 
+    border-radius: 8px;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: 1fr auto; 
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border-bottom: 4px solid transparent; 
+}
+
+/* Utility Colors for Cards */
+.count-card.border-blue { border-bottom-color: #3b82f6; } 
+.count-card.border-green { border-bottom-color: #10b981; } 
+.count-card.border-orange { border-bottom-color: #fb923c; } 
+.count-card.border-purple { border-bottom-color: #9333ea; } 
+.count-card.border-gray { border-bottom-color: #6b7280; } 
+
+.count-info {
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+}
+
+.count-number {
+    font-size: 1.25rem;
+    color: #333;
+}
+
+.count-label {
+    color: #555;
+    font-size: 0.875rem;
+}
+
+.icon-button {
+    background-color: #f0f4f8;
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+}
+
+.icon-placeholder {
+    font-size: 24px;
+}
+
+.blue-icon { color: #3b82f6; }
+.green-icon { color: #16a34a; }
+.orange-icon { color: #f97316; }
+.purple-icon { color: #9333ea; }
+.gray-icon { color: #6b7280; }
+
+
+/* --- 2. VIDEO GRID (Multiple View) --- */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.video-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.video-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 35px rgba(0,0,0,0.18);
+}
+
+
+.video-header {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    color: white;
+    padding: 10px 14px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.nav-item {
+    border-radius: 10px;
+}
+
+.nav-item:hover {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+
+.video-wrapper {
+    width: 100%;
+    position: relative;
+    padding-top: 56.25%; /* 16:9 Aspect Ratio */
+}
+
+.video-player {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- 3. SINGLE VIEW / ZOOM --- */
+.zoom-container {
+    width: 800px; 
+    height: 450px;
+    margin: 20px auto;
+    overflow: hidden; 
+    position: relative;
+    border: 3px solid #007bff;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+}
+
+.zoomable-image {
+    width: 100%;
+    height: 100%;
+    transform: scale(1); 
+    transform-origin: 0 0; 
+    transition: transform 0.3s ease-out;
+    cursor: grab;
+}
+
+.zoomable-image.dragging {
+    cursor: grabbing;
+}
+
+.grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; 
+    background-image: 
+        linear-gradient(to right, grey 1px, transparent 1px),
+        linear-gradient(to right, grey 1px, transparent 1px),
+        linear-gradient(to bottom, grey 1px, transparent 1px),
+        linear-gradient(to bottom, grey 1px, transparent 1px);
+    background-size: 
+        20% 100%, 
+        20% 100%,
+        100% 20%, 
+        100% 20%;
+    opacity: 0.3;
+}
+
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.report-table th,
+.report-table td {
+    padding: 8px 12px;
+    border: 1px solid #e5e7eb;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.report-table th {
+    background-color: #f3f4f6;
+    font-weight: 600;
+}
+
+
+/* --- Reports table --- */
+.reports-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.reports-table th,
+.reports-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.reports-table thead {
+    background-color: #f3f4f6;
+}
+
+.reports-table tbody tr:nth-child(even) {
+    background-color: #f9fafb;
+}
+
+
+.camera-dropdown {
+    padding: 8px 12px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-left: 20px;
+    cursor: pointer;
+}
