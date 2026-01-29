@@ -1,0 +1,16 @@
+yolo_env/
+__pycache__/
+*.pyc
+*.pyd
+*.dll
+*.pt
+*.pth
+*.onnx
+yolo_env/
+__pycache__/
+*.pyc
+*.pyd
+*.dll
+*.pt
+*.pth
+*.onnx
