@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Monitoring Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="root">
+        <header class="app-header">
+            <div class="header-left">
+                <img src="https://www.brihaspathi.com/highbtlogo%20white-%20tm.png" alt="Company Logo" class="company-logo">
+            </div>
+
+            <div class="header-center">
+                Employee Monitoring
+            </div>
+
+            <div class="header-user">
+                Admin
+            </div>
+        </header>
+
+
+        <div class="app-body">
+            <nav class="sidebar">
+                <a href="#dashboard" class="nav-item active" data-view="multiple">
+                    <span class="icon">🏠</span> Dashboard
+                </a>
+                <a href="#single" class="nav-item" data-view="single">
+                    <span class="icon">🎥</span> Single View (Zoom)
+                </a>
+                <a href="#multiple" class="nav-item" data-view="multiple">
+                    <span class="icon">📹</span> Multiple View
+                </a>
+                <a href="#reports" class="nav-item" data-view="reports">
+                    <span class="icon">📈</span> Reports
+                </a>
+            </nav>
+
+            <main class="main-content">
+                <!-- Stats cards -->
+                <!-- <div class="header-count-grid">
+                    <div class="count-card border-blue">
+                        <div class="count-info">
+                            <div class="count-number">6</div>
+                            <div class="count-label">Total</div>
+                        </div>
+                        <button class="icon-button">
+                            <span class="icon-placeholder blue-icon">💾</span>
+                        </button>
+                    </div>
+
+                    <div class="count-card border-green">
+                        <div class="count-info">
+                            <div class="count-number">6</div>
+                            <div class="count-label">Online</div>
+                        </div>
+                        <button class="icon-button">
+                            <span class="icon-placeholder green-icon">📹</span>
+                        </button>
+                    </div>
+
+                    <div class="count-card border-orange">
+                        <div class="count-info">
+                            <div class="count-number">0</div>
+                            <div class="count-label">Offline</div>
+                        </div>
+                        <button class="icon-button">
+                            <span class="icon-placeholder orange-icon">📹</span>
+                        </button>
+                    </div>
+
+                    <div class="count-card border-purple">
+                        <div class="count-info">
+                            <div class="count-number">0</div>
+                            <div class="count-label">Pending</div>
+                        </div>
+                        <button class="icon-button">
+                            <span class="icon-placeholder purple-icon">📷</span>
+                        </button>
+                    </div>
+                    
+                    <div class="count-card border-gray">
+                        <div class="count-info">
+                            <div class="count-number">6</div>
+                            <div class="count-label">YTB Installed</div>
+                        </div>
+                        <button class="icon-button">
+                            <span class="icon-placeholder gray-icon">📷</span>
+                        </button>
+                    </div>
+                </div> -->
+
+                <!-- Multiple view -->
+                <div id="multiple-view" class="view-section">
+                    <div class="dashboard-header">
+                        <h2>Multiple Camera Live Feed</h2>
+                        <div class="camera-controls">
+                            <button class="control-btn">Start All</button>
+                            <button class="control-btn stop-btn">Stop All</button>
+                        </div>
+                    </div>
+                    <div class="video-grid" id="video-container"></div>
+                </div>
+
+                <!-- Single zoom view -->
+                <div id="single-view" class="view-section" style="display: none;">
+                    <div class="dashboard-header">
+                        <h2>Single Camera Zoom View</h2>
+                    </div>
+                    <select id="camera-select" class="camera-dropdown"></select>
+
+                    <div class="zoom-container" id="zoom-container">
+                        <img id="single-stream" src="http://localhost:8000/video_feed/cam1"
+                             alt="Single Live Stream" class="zoomable-image">
+                        <div class="grid-overlay" id="grid-overlay"></div>
+                    </div>
+                </div>
+                
+                <!-- Reports view -->
+                <div id="reports-view" class="view-section" style="display: none;">
+                    <h2>Reports &amp; Analytics</h2>
+                    <table class="reports-table">
+                        <thead>
+                            <tr>
+                                <th>Camera</th>
+                                <th>Employee</t h>
+                                <th>Status</th>
+                                <th>Working (hrs)</th>
+                                <th>Not Working (hrs)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reports-body">
+                            <!-- rows from JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
